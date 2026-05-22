@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card shadow-lg p-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="text-primary fw-bold">Experiment: {{ topic_id }}</h2>
+        <a href="/" class="btn btn-outline-secondary btn-sm">← Back to Dashboard</a>
+    </div>
+    
+    <div class="content-section bg-white p-4 rounded border">
+        {% if topic_id == 'Maxima-minima' %}
+            <h3>1. Definition</h3>
+            <p>For a function <strong>f(x, y)</strong>, maxima and minima are the peak and valley points on the surface. We use the <strong>Saddle Point Test</strong> to identify them.</p>
+            
+            <h3 class="mt-4">2. Necessary Formulas</h3>
+            <p>First, find the second-order partial derivatives: <strong>r = f<sub>xx</sub></strong>, <strong>s = f<sub>xy</sub></strong>, <strong>t = f<sub>yy</sub></strong>.</p>
+            
+            <p>Define the Discriminant <strong>D</strong>:</p>
+            <div class="text-center bg-light p-3 my-3 border rounded">
+                <h4 class="mb-0">D = rt - s<sup>2</sup></h4>
+            </div>
+            
+            <ul class="list-group list-group-flush mt-3">
+                <li class="list-group-item">If <strong>D > 0</strong> and <strong>r < 0</strong>: <strong>Local Maxima</strong></li>
+                <li class="list-group-item">If <strong>D > 0</strong> and <strong>r > 0</strong>: <strong>Local Minima</strong></li>
+                <li class="list-group-item">If <strong>D < 0</strong>: <strong>Saddle Point</strong> (Neither Max nor Min)</li>
+                <li class="list-group-item">If <strong>D = 0</strong>: <strong>Test Fails / Inconclusive</strong></li>
+            </ul>
+
+        {% elif topic_id == 'Fourier-series' %}
+            <h3>1. Definition</h3>
+            <p>A Fourier Series decomposes a periodic function into a sum of simple oscillating functions (sines and cosines).</p>
+            
+            <h3 class="mt-4">2. General Formula</h3>
+            <div class="text-center bg-light p-3 my-3 border rounded">
+                <h4 class="mb-0">f(x) = a<sub>0</sub>/2 + Σ [a<sub>n</sub> cos(nx) + b<sub>n</sub> sin(nx)]</h4>
+            </div>
+            <p>Where <strong>a<sub>0</sub></strong>, <strong>a<sub>n</sub></strong>, and <strong>b<sub>n</sub></strong> are the Fourier Coefficients.</p>
+
+        {% elif topic_id == 'Harmonic-analysis' %}
+            <h3>1. Definition</h3>
+            <p>When a function <strong>y = f(x)</strong> is given as a set of discrete values (tabular data), we use Harmonic Analysis to find the Fourier coefficients numerically.</p>
+            
+            <h3 class="mt-4">2. Working Procedure</h3>
+            <p>We calculate the mean values of <strong>y</strong>, <strong>y cos(x)</strong>, and <strong>y sin(x)</strong> over the given points to approximate the harmonics.</p>
+            <div class="bg-light p-3 border rounded">
+                <p class="mb-1"><strong>a<sub>0</sub> = 2 * [Mean of y]</strong></p>
+                <p class="mb-1"><strong>a<sub>1</sub> = 2 * [Mean of y cos(x)]</strong></p>
+                <p class="mb-0"><strong>b<sub>1</sub> = 2 * [Mean of y sin(x)]</strong></p>
+            </div>
+            {% elif topic_id == 'Multiple-Integrals' %}
+            <h3>1. Definition</h3>
+            <p>Multiple integrals are a way to integrate a function with respect to multiple variables. <strong>Double Integrals</strong> are used to find the area of a region or the volume under a surface, while <strong>Triple Integrals</strong> calculate mass or volume in 3D space.</p>
+            
+            <h3 class="mt-4">2. Key Concepts</h3>
+            <ul class="list-group list-group-flush">
+                <li class="list-group-item"><strong>Double Integral:</strong> ∫∫<sub>R</sub> f(x, y) dA</li>
+                <li class="list-group-item"><strong>Change of Order:</strong> Sometimes changing the integration order from <em>dx dy</em> to <em>dy dx</em> makes the calculation much easier.</li>
+                <li class="list-group-item"><strong>Polar Coordinates:</strong> Useful when the region is circular. Use <strong>x = r cos(θ)</strong> and <strong>y = r sin(θ)</strong>.</li>
+            </ul>
+            
+            <div class="bg-light p-3 mt-3 border rounded">
+                <p class="mb-0 text-center"><strong>Volume (V) = ∫∫<sub>R</sub> f(x, y) dx dy</strong></p>
+            </div>
+        {% endif %}
+    </div>
+
+    <div class="text-center mt-5">
+        <p class="text-muted small">Ready to test your understanding?</p>
+        <a href="/quiz/{{ topic_id }}" class="btn btn-success btn-lg px-5 shadow">Start Practice Quiz</a>
+    </div>
+</div>
+{% endblock %}

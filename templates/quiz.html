@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="p-4 mb-4 card border-start border-4 {% if topic_id == 'maxima_minima' %}border-primary{% elif topic_id == 'fourier_series' %}border-success{% elif topic_id == 'harmonic_analysis' %}border-warning{% else %}border-danger{% endif %} bg-dark text-white shadow-sm">
+    {% if topic_id == "maxima_minima" %}
+        <h3 class="fw-bold text-white"><i class="bi bi-graph-up-arrow text-primary"></i> Module 1: Maxima & Minima</h3>
+        <p class="text-light-muted mb-2">To locate critical points, establish conditions where partial derivatives are zero:</p>
+        <div class="bg-black p-3 rounded font-monospace small text-info border border-secondary mb-0">
+            1. Solve: f<sub>x</sub> = 0 and f<sub>y</sub> = 0 to pinpoint stationary points.<br>
+            2. Compute Discriminant: &Delta; = rt - s<sup>2</sup> (where r = f<sub>xx</sub>, s = f<sub>xy</sub>, t = f<sub>yy</sub>)<br>
+            3. Minima Check: If rt - s<sup>2</sup> > 0 and r > 0 &rarr; Local Minimum Point.<br>
+            4. Maxima Check: If rt - s<sup>2</sup> > 0 and r &lt; 0 &rarr; Local Maximum Point.<br>
+            5. Saddle Condition: If rt - s<sup>2</sup> &lt; 0 &rarr; Saddle point trajectory.
+        </div>
+    {% elif topic_id == "fourier_series" %}
+        <h3 class="fw-bold text-white"><i class="bi bi-waves text-success"></i> Module 2: Fourier Series Review</h3>
+        <p class="text-light-muted mb-2">Periodic waveform decomposition rules across interval (C, C+2L):</p>
+        <div class="bg-black p-3 rounded font-monospace small text-success border border-secondary mb-0">
+            Formula: f(x) = (a<sub>0</sub>/2) + &Sigma; [a<sub>n</sub> cos(n&pi;x/L) + b<sub>n</sub> sin(n&pi;x/L)]<br>
+            - Even Functions [f(-x) = f(x)]: b<sub>n</sub> = 0 &rarr; Cosine series structure.<br>
+            - Odd Functions [f(-x) = -f(x)]: a<sub>0</sub> = 0, a<sub>n</sub> = 0 &rarr; Sine series structure.
+        </div>
+    {% elif topic_id == "harmonic_analysis" %}
+        <h3 class="fw-bold text-white"><i class="bi bi-calculator text-warning"></i> Module 3: Harmonic Analysis</h3>
+        <p class="text-light-muted mb-2">Numerical evaluations when continuous mathematical formulas are replaced by tabulated records:</p>
+        <div class="bg-black p-3 rounded font-monospace small text-warning border border-secondary mb-0">
+            a<sub>0</sub> = 2 * [Mean value of tabulated y values]<br>
+            a<sub>1</sub> = 2 * [Mean value of product y*cos(x)]<br>
+            b<sub>1</sub> = 2 * [Mean value of product y*sin(x)]
+        </div>
+    {% else %}
+        <h3 class="fw-bold text-white"><i class="bi bi-layers text-danger"></i> Module 4: Multiple Integrals</h3>
+        <p class="text-light-muted mb-2">Volume and area evaluations under intersecting geometric planes:</p>
+        <div class="bg-black p-3 rounded font-monospace small text-danger border border-secondary mb-0">
+            - Enclosed Area Boundary: A = &int;&int; dx dy<br>
+            - Changing Integration Order: Map out the horizontal or vertical geometric strips, sketch boundaries.
+        </div>
+    {% endif %}
+</div>
+
+<div class="p-3 mb-4 bg-transparent">
+    <h4 class="fw-bold text-white"><i class="bi bi-pencil-square text-info"></i> Practice Evaluation Module</h4>
+    <p class="text-muted">Answer all questions below to review performance analytics.</p>
+</div>
+
+<form action="/analyze" method="POST" class="mb-5">
+    <input type="hidden" name="topic_id" value="{{ topic_id }}">
+    
+   {% if questions %}
+        {% for i in range(questions|length) %}
+        <div class="card mb-4 bg-dark text-white border-secondary shadow-sm">
+            <div class="card-body p-4">
+                <span class="badge bg-secondary mb-3">Question {{ i + 1 }}</span>
+                <p class="fs-5 text-white mb-4">{{ questions[i]['question']|safe }}</p>
+                
+                <div class="row g-3">
+                    {% for option in questions[i]['options'] %}
+                    <div class="col-md-6">
+                        <input type="radio" class="btn-check" name="q{{ i }}" id="q{{ i }}_{{ option }}" value="{{ option }}" required>
+                        <label class="btn btn-outline-primary w-100 text-start p-3 text-white border-secondary" for="q{{ i }}_{{ option }}">
+                            {{ option|safe }}
+                        </label>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+        
+        <div class="text-center mt-4">
+            <button type="submit" class="btn btn-primary btn-lg px-5 py-3 fw-bold shadow"><i class="bi bi-check-circle"></i> Submit Answers & Analyze Score</button>
+        </div>
+    {% else %}
+        <div class="card p-5 text-center bg-dark text-white border-secondary">
+            <i class="bi bi-exclamation-triangle text-warning display-4 mb-3"></i>
+            <h5>No Questions Found</h5>
+            <p class="text-muted mb-0">Check your configurations to ensure key identifiers match your JSON dataset targets.</p>
+        </div>
+    {% endif %}
+</form>
+
+{% endblock %}

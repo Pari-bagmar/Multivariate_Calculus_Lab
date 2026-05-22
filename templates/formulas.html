@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block content %}
+
+<style>
+    @media print {
+        body { background: white !important; color: black !important; }
+        .navbar, .btn, .card-header-actions, footer, .p-4.mb-4.card { display: none !important; }
+        .card { border: 1px solid #333 !important; background: transparent !important; color: black !important; page-break-inside: avoid; }
+        .text-info { color: #0056b3 !important; }
+        .text-white-50 { color: #555 !important; }
+        .text-white { color: black !important; }
+        .badge { border: 1px solid black !important; color: black !important; }
+    }
+</style>
+
+<div class="p-4 mb-4 card bg-dark text-white border-0 shadow-sm">
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+        <div>
+            <h2 class="fw-bold text-white mb-2"><i class="bi bi-journal-text text-info"></i> Formula Repository</h2>
+            <p class="text-light-muted mb-0">Select a module tab below to view all foundational mathematical criteria matrices.</p>
+        </div>
+        <button onclick="window.print()" class="btn btn-outline-info shadow-sm">
+            <i class="bi bi-download"></i> Download Topic PDF
+        </button>
+    </div>
+    
+    <div class="d-flex gap-2 flex-wrap mt-4">
+        <a href="/formulas?topic=maxima_minima" class="btn btn-sm {% if topic_id == 'maxima_minima' or not topic_id %}btn-info{% else %}btn-outline-info{% endif %}">Maxima & Minima</a>
+        <a href="/formulas?topic=fourier_series" class="btn btn-sm {% if topic_id == 'fourier_series' %}btn-success{% else %}btn-outline-success{% endif %}">Fourier Series</a>
+        <a href="/formulas?topic=harmonic_analysis" class="btn btn-sm {% if topic_id == 'harmonic_analysis' %}btn-warning{% else %}btn-outline-warning{% endif %}">Harmonic Analysis</a>
+        <a href="/formulas?topic=multiple_integrals" class="btn btn-sm {% if topic_id == 'multiple_integrals' %}btn-danger{% else %}btn-outline-danger{% endif %}">Multiple Integrals</a>
+        <a href="/formulas?topic=basic_calculus" class="btn btn-sm {% if topic_id == 'basic_calculus' %}btn-primary{% else %}btn-outline-primary{% endif %}"><i class="bi bi-book"></i> Calculus Dictionary</a>
+    </div>
+</div>
+
+<div class="row g-4 mb-5">
+    {% for formula in formulas %}
+    <div class="col-md-6 col-lg-4">
+        <div class="card bg-dark text-white border-secondary h-100 p-3 shadow-sm">
+            <div class="d-flex justify-content-between align-items-start">
+                <span class="badge bg-secondary mb-2" style="max-width: max-content;">{{ formula.title|safe }}</span>
+                <small class="text-muted">ID: #0{{ loop.index }}</small>
+            </div>
+            <h5 class="fw-semibold text-info my-2">{{ formula.front|safe }}</h5>
+            <hr class="border-secondary my-2">
+            <div class="fs-6 text-white-50 mt-1">
+                <strong class="text-muted small">Mathematical Proof Matrix:</strong><br>
+                <div class="text-white fw-bold mt-1">{{ formula.back|safe }}</div>
+            </div>
+        </div>
+    </div>
+    {% else %}
+    <div class="col-12 text-center py-5 bg-dark rounded border border-secondary">
+        <i class="bi bi-folder-x text-muted display-4 mb-2"></i>
+        <p class="text-muted mb-0">No formulas populated for this specific module key profile yet.</p>
+    </div>
+    {% endfor %}
+</div>
+
+{% endblock %}

@@ -1,0 +1,100 @@
+{
+  "maxima-minima": [
+    {
+      "question": "Let z = f(x,y) has maximum at point (a,b) if:",
+      "options": ["rt - s<sup>2</sup> > 0 and r < 0", "rt - s<sup>2</sup> > 0 and r > 0", "rt - s<sup>2</sup> < 0", "None of these"],
+      "answer": "rt - s<sup>2</sup> > 0 and r < 0",
+      "explanation": "Condition for maxima: rt-s² > 0 and r < 0."
+    },
+    {
+      "question": "If rt - s<sup>2</sup> > 0 and r > 0 at (a,b), then f(x,y) has:",
+      "options": ["Maximum", "Minimum", "Saddle Point", "None"],
+      "answer": "Minimum",
+      "explanation": "Condition for minima: rt-s² > 0 and r > 0."
+    },
+    {
+      "question": "A point where rt - s<sup>2</sup> < 0 is called a:",
+      "options": ["Maximum", "Minimum", "Saddle Point", "Inconclusive"],
+      "answer": "Saddle Point",
+      "explanation": "Negative discriminant indicates a saddle point."
+    },
+    {
+      "question": "If rt - s<sup>2</sup> = 0, the test is:",
+      "options": ["Maximum", "Minimum", "Inconclusive", "Zero"],
+      "answer": "Inconclusive",
+      "explanation": "No conclusion can be drawn when rt-s² = 0."
+    },
+    {
+      "question": "For f(x,y) = x<sup>3</sup> + y<sup>3</sup> - 3axy, the stationary point is:",
+      "options": ["(a,a)", "(0,0)", "Both (a,a) and (0,0)", "None"],
+      "answer": "Both (a,a) and (0,0)",
+      "explanation": "Stationary points occur where partial derivatives are zero."
+    },
+    {
+      "question": "The condition for a local minima is:",
+      "options": ["rt-s<sup>2</sup> > 0, r > 0", "rt-s<sup>2</sup> > 0, r < 0", "rt-s<sup>2</sup> < 0", "rt-s<sup>2</sup> = 0"],
+      "answer": "rt-s<sup>2</sup> > 0, r > 0",
+      "explanation": "Concave up requires positive r."
+    },
+    {
+      "question": "Let f<sub>xx</sub> = -2, f<sub>xy</sub> = -2, f<sub>yy</sub> = -3. The point is:",
+      "options": ["Maximum", "Minimum", "Saddle", "Inconclusive"],
+      "answer": "Maximum",
+      "explanation": "D = 6-4=2 (>0) and r=-2 (<0). It is a maximum."
+    },
+    {
+      "question": "Let f<sub>xx</sub> = 2, f<sub>xy</sub> = -1, f<sub>yy</sub> = 1. The point is:",
+      "options": ["Maximum", "Minimum", "Saddle", "Inconclusive"],
+      "answer": "Local Minimum",
+      "explanation": "D = 2-1=1 (>0) and r=2 (>0). It is a minimum."
+    },
+    {
+      "question": "If f<sub>x</sub> = 4x+6y and f<sub>y</sub> = 6x-6y, find stationary points:",
+      "options": ["(0,0)", "(1,1)", "(0,1)", "None"],
+      "answer": "(0,0)",
+      "explanation": "Solving the system gives x=0, y=0."
+    },
+    {
+      "question": "If rt-s<sup>2</sup> = 36(x-1)<sup>2</sup>-y<sup>2</sup>, find nature at (0,0):",
+      "options": ["Maximum", "Minimum", "Saddle Point", "Inconclusive"],
+      "answer": "Maximum",
+      "explanation": "Plug in (0,0) and check the signs of r and D."
+    }
+  ],
+  "Fourier-series": [
+    { "question": "Fundamental period of sin(2x):", "options": ["π/4", "π/2", "π", "2π"], "answer": "π", "explanation": "2π/2 = π." },
+    { "question": "Function f(x) is even if:", "options": ["f(-x)=f(x)", "f(-x)=-f(x)", "f(x+T)=f(x)", "None"], "answer": "f(-x)=f(x)", "explanation": "Even symmetry check." },
+    { "question": "Fourier coefficient a<sub>0</sub> in (C, C+2L):", "options": ["(1/L)∫f(x)dx", "(1/2L)∫f(x)dx", "(2/L)∫f(x)dx", "None"], "answer": "(1/L)∫f(x)dx", "explanation": "Standard Euler formula." },
+    { "question": "Odd function Fourier series contains only:", "options": ["Cosine", "Sine", "Constants", "None"], "answer": "Sine", "explanation": "bn terms survive for odd functions." },
+    { "question": "Fundamental period of tan(3x):", "options": ["π", "π/3", "2π/3", "3π"], "answer": "π/3", "explanation": "Period of tan(ax) is π/a." },
+    { "question": "Function f(x)=x<sup>2</sup> is:", "options": ["Even", "Odd", "Neither", "Both"], "answer": "Even", "explanation": "(-x)² = x²." },
+    { "question": "Dirichlet's conditions require f(x) to be:", "options": ["Periodic", "Single-valued", "Finite discontinuities", "All of these"], "answer": "All of these", "explanation": "Conditions for convergence." },
+    { "question": "Value of b<sub>n</sub> for even functions:", "options": ["1", "0", "π", "-1"], "answer": "0", "explanation": "Sine terms vanish for even symmetry." },
+    { "question": "If f(x)=x in (-π,π), it is:", "options": ["Even", "Odd", "Neither", "Constant"], "answer": "Odd", "explanation": "f(-x) = -x." },
+    { "question": "The period of cos(x/2) is:", "options": ["π", "2π", "4π", "π/2"], "answer": "4π", "explanation": "2π/(1/2) = 4π." }
+  ],
+  "Harmonic-analysis": [
+    { "question": "Constant term a<sub>0</sub> formula:", "options": ["Mean(y)", "2*Mean(y)", "Mean(y)/2", "Σy"], "answer": "2*Mean(y)", "explanation": "Standard discrete form." },
+    { "question": "Formula for first cosine harmonic a<sub>1</sub>:", "options": ["2*Mean(y cos θ)", "Mean(y cos θ)", "2*Mean(y sin θ)", "None"], "answer": "2*Mean(y cos θ)", "explanation": "Extraction of 1st harmonic." },
+    { "question": "If N=6, θ for x=1 is:", "options": ["30°", "60°", "90°", "120°"], "answer": "60°", "explanation": "2π(1)/6 = π/3 = 60°." },
+    { "question": "Harmonic analysis is used for:", "options": ["Continuous data", "Discrete data", "Both", "None"], "answer": "Discrete data", "explanation": "Used for tabulated values." },
+    { "question": "Value of a<sub>1</sub> for y={9,18,24,28,26,20}:", "options": ["-8.33", "-4.16", "0", "5"], "answer": "-8.33", "explanation": "Calculated via 2*Mean(y cos θ)." },
+    { "question": "Sum of y values for y={4,8,15,7,6,2}:", "options": ["42", "40", "38", "45"], "answer": "42", "explanation": "Basic summation." },
+    { "question": "Mean of y for N=6 and Σy=42:", "options": ["6", "7", "8", "9"], "answer": "7", "explanation": "42/6 = 7." },
+    { "question": "The second harmonic involves:", "options": ["sin θ", "cos 2θ", "sin 3θ", "tan θ"], "answer": "cos 2θ", "explanation": "2θ corresponds to the 2nd harmonic." },
+    { "question": "b<sub>1</sub> represents amplitude of:", "options": ["1st Sine wave", "1st Cosine wave", "Average", "Noise"], "answer": "1st Sine wave", "explanation": "bn is the sine coefficient." },
+    { "question": "If y is constant, all harmonics except a<sub>0</sub> are:", "options": ["Infinite", "Zero", "One", "Negative"], "answer": "Zero", "explanation": "No variation means no harmonics." }
+  ],
+  "Multiple-Integrals": [
+    { "question": "∫∫ dx dy represents:", "options": ["Volume", "Area", "Mass", "Length"], "answer": "Area", "explanation": "Integrand is 1." },
+    { "question": "Jacobian for Polar coordinates:", "options": ["r", "r<sup>2</sup>", "1/r", "0"], "answer": "r", "explanation": "dx dy = r dr dθ." },
+    { "question": "Volume under z=f(x,y):", "options": ["∫∫f(x,y)dA", "∫∫dA", "∫f(x,y)dx", "None"], "answer": "∫∫f(x,y)dA", "explanation": "Height * Area = Volume." },
+    { "question": "∫<sub>0</sub><sup>1</sup>∫<sub>0</sub><sup>x</sup> dy dx value:", "options": ["1", "1/2", "1/4", "2"], "answer": "1/2", "explanation": "Integrates to x²/2." },
+    { "question": "Limits for unit circle (Polar):", "options": ["r:0 to 1, θ:0 to 2π", "r:0 to 1, θ:0 to π", "r:-1 to 1", "None"], "answer": "r:0 to 1, θ:0 to 2π", "explanation": "Full circle sweep." },
+    { "question": "Change of order for ∫<sub>0</sub><sup>1</sup>∫<sub>0</sub><sup>x</sup> gives x limits:", "options": ["0 to 1", "y to 1", "0 to y", "None"], "answer": "y to 1", "explanation": "Triangular region sweep." },
+    { "question": "Triple integral ∫∫∫dV for sphere radius 'a':", "options": ["(4/3)πa<sup>3</sup>", "πa<sup>2</sup>", "4πa<sup>2</sup>", "None"], "answer": "(4/3)πa<sup>3</sup>", "explanation": "Standard sphere volume." },
+    { "question": "In Polar, x is equal to:", "options": ["r sin θ", "r cos θ", "r tan θ", "r"], "answer": "r cos θ", "explanation": "Horizontal component." },
+    { "question": "∫<sub>0</sub><sup>π</sup>∫<sub>0</sub><sup>1</sup> r dr dθ represents:", "options": ["Full circle", "Semicircle", "Quarter circle", "Square"], "answer": "Semicircle", "explanation": "θ goes from 0 to π." },
+    { "question": "Double integration can find mass if integrand is:", "options": ["Density", "Volume", "Pressure", "Area"], "answer": "Density", "explanation": "Density * Area = Mass (for 2D)." }
+  ]
+}

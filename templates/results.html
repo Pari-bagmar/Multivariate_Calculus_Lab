@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8 text-center">
+        <div class="card shadow p-5 mb-4">
+            <h1 class="display-3 fw-bold text-white">{{ score }}/{{ total }}</h1>
+            <h4 class="mb-4 text-white-50">Your Evaluation Performance Score</h4>
+            
+            <div class="alert {% if score >= 8 %}alert-success text-success{% elif score >= 5 %}alert-warning text-warning{% else %}alert-danger text-danger{% endif %} shadow-sm py-3" style="background-color: #1c2128; border-color: #30363d;">
+                <h5 class="m-0">Analysis: {{ feedback }}</h5>
+            </div>
+            
+            <div class="mt-3">
+                <a href="/" class="btn btn-outline-primary">Try Another Topic</a>
+            </div>
+        </div>
+
+        <h3 class="text-start mb-3 text-white">Detailed Solutions Matrix</h3>
+        {% for res in results %}
+        <div class="card mb-3 text-start border-start border-4 {% if res.status %}border-success{% else %}border-danger{% endif %} shadow-sm">
+            <div class="card-body">
+                <p class="fw-bold text-white">Q: {{ res.question | safe }}</p>
+                <p class="mb-1 text-white-50">Correct Answer: <span class="...">{{ res.correct | safe }}</span></p>
+                {% if not res.status %}
+                <p class="mb-1 text-white-50">Correct Answer: <span class="...">{{ res.correct | safe }}</span></p>
+                {% endif %}
+                <div class="mt-2 p-2 rounded border border-secondary" style="background-color: #0d1117;">
+                    <small class="text-light-muted"><strong>Solution Architecture:</strong> {{ res.explanation | safe }}</small>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

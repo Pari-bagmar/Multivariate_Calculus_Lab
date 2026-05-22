@@ -1,0 +1,117 @@
+{
+  "maxima_minima": [
+    {
+      "title": "Stationary Points",
+      "front": "How do you find critical/stationary points?",
+      "back": "Solve the partial derivatives simultaneously: <br><span class='text-warning'>f<sub>x</sub> = 0</span> and <span class='text-warning'>f<sub>y</sub> = 0</span>"
+    },
+    {
+      "title": "The Discriminant Matrix",
+      "front": "What is the Discriminant formula?",
+      "back": "<span class='text-warning'>&Delta; = rt - s<sup>2</sup></span><br><small class='text-muted'>Where: r = f<sub>xx</sub>, s = f<sub>xy</sub>, t = f<sub>yy</sub></small>"
+    },
+    {
+      "title": "Local Minimum Check",
+      "front": "What are the conditions for a Local Minimum?",
+      "back": "If <span class='text-success'>rt - s<sup>2</sup> > 0</span> and <span class='text-success'>r > 0</span> &rarr; Local Minimum Point"
+    },
+    {
+      "title": "Local Maximum Check",
+      "front": "What are the conditions for a Local Maximum?",
+      "back": "If <span class='text-danger'>rt - s<sup>2</sup> > 0</span> and <span class='text-danger'>r < 0</span> &rarr; Local Maximum Point"
+    },
+    {
+      "title": "Saddle Point Condition",
+      "front": "What is the condition for a Saddle Point?",
+      "back": "If <span class='text-info'>rt - s<sup>2</sup> < 0</span> &rarr; Saddle point trajectory (No extremum)"
+    }
+  ],
+  "fourier_series": [
+    {
+      "title": "Full Series Expansion",
+      "front": "What is the standard Fourier Series formula on (C, C+2L)?",
+      "back": "<span class='text-warning'>f(x) = (a<sub>0</sub>/2) + &Sigma; [a<sub>n</sub> cos(n&pi;x/L) + b<sub>n</sub> sin(n&pi;x/L)]</span>"
+    },
+    {
+      "title": "Even Functions Rule",
+      "front": "What happens to the coefficients if f(x) is Even?",
+      "back": "<span class='text-success'>b<sub>n</sub> = 0</span> &rarr; Results in a pure Cosine series structure."
+    },
+    {
+      "title": "Odd Functions Rule",
+      "front": "What happens to the coefficients if f(x) is Odd?",
+      "back": "<span class='text-danger'>a<sub>0</sub> = 0</span> and <span class='text-danger'>a<sub>n</sub> = 0</span> &rarr; Results in a pure Sine series structure."
+    }
+  ],
+  "harmonic_analysis": [
+    {
+      "title": "Constant Coefficient (a0)",
+      "front": "What is the numerical evaluation formula for a<sub>0</sub>?",
+      "back": "<span class='text-warning'>a<sub>0</sub> = 2 * [Mean value of tabulated y values]</span>"
+    },
+    {
+      "title": "Cosine Coefficient (a1)",
+      "front": "What is the numerical evaluation formula for a<sub>1</sub>?",
+      "back": "<span class='text-warning'>a<sub>1</sub> = 2 * [Mean value of product y*cos(x)]</span>"
+    },
+    {
+      "title": "Sine Coefficient (b1)",
+      "front": "What is the numerical evaluation formula for b<sub>1</sub>?",
+      "back": "<span class='text-warning'>b<sub>1</sub> = 2 * [Mean value of product y*sin(x)]</span>"
+    }
+  ],
+  "multiple_integrals": [
+    {
+      "title": "Enclosed Area Boundary",
+      "front": "What is the formula for area using double integration?",
+      "back": "<span class='text-warning'>A = &int;&int; dx dy</span>"
+    },
+    {
+      "title": "Order of Integration",
+      "front": "How do you handle Changing Integration Order?",
+      "back": "Map out the horizontal or vertical geometric strips, sketch the boundaries, and invert the limits accordingly."
+    }
+  ],
+  "basic_calculus": [
+    {
+      "title": "Power & Constant Rules",
+      "front": "d/dx(k) = 0 &nbsp;|&nbsp; d/dx(x^n) = n&middot;x^(n-1)",
+      "back": "<span class='text-info'>&int; dx = x + C</span> &nbsp;|&nbsp; <span class='text-info'>&int; x^n dx = [x^(n+1)]/(n+1) + C</span>"
+    },
+    {
+      "title": "Exponential & Logarithmic",
+      "front": "d/dx(e^x) = e^x &nbsp;|&nbsp; d/dx(ln|x|) = 1/x",
+      "back": "<span class='text-info'>&int; e^x dx = e^x + C</span> &nbsp;|&nbsp; <span class='text-info'>&int; (1/x) dx = ln|x| + C</span>"
+    },
+    {
+      "title": "Basic Trig Pairing",
+      "front": "d/dx(sin x) = cos x &nbsp;|&nbsp; d/dx(cos x) = -sin x",
+      "back": "<span class='text-info'>&int; cos x dx = sin x + C</span> &nbsp;|&nbsp; <span class='text-info'>&int; sin x dx = -cos x + C</span>"
+    },
+    {
+      "title": "Trig Square Derivatives",
+      "front": "d/dx(tan x) = sec^2 x &nbsp;|&nbsp; d/dx(cot x) = -cosec^2 x",
+      "back": "<span class='text-info'>&int; sec^2 x dx = tan x + C</span> &nbsp;|&nbsp; <span class='text-info'>&int; cosec^2 x dx = -cot x + C</span>"
+    },
+    {
+      "title": "Trig Product Derivatives",
+      "front": "d/dx(sec x) = sec x tan x &nbsp;|&nbsp; d/dx(cosec x) = -cosec x cot x",
+      "back": "<span class='text-info'>&int; sec x tan x dx = sec x + C</span> &nbsp;|&nbsp; <span class='text-info'>&int; cosec x cot x dx = -cosec x + C</span>"
+    },
+    {
+      "title": "Advanced Trig Integrals",
+      "front": "Standard integrals for tangent and cotangent functions:",
+      "back": "<span class='text-success'>&int; tan x dx = -ln|cos x| + C</span> &nbsp;|&nbsp; <span class='text-success'>&int; cot x dx = ln|sin x| + C</span>"
+    },
+    {
+      "title": "Inverse Trig: Sine & Cosine",
+      "front": "d/dx(sin^-1 x) = 1 / &radic;(1 - x^2) &nbsp;|&nbsp; d/dx(cos^-1 x) = -1 / &radic;(1 - x^2)",
+      "back": "<span class='text-warning'>&int; [1 / &radic;(a^2 - x^2)] dx = sin^-1(x/a) + C</span>"
+    },
+    {
+      "title": "Inverse Trig: Tangent & Cotangent",
+      "front": "d/dx(tan^-1 x) = 1 / (x^2 + 1) &nbsp;|&nbsp; d/dx(cot^-1 x) = -1 / (x^2 + 1)",
+      "back": "<span class='text-warning'>&int; [1 / (a^2 + x^2)] dx = (1/a)&middot;tan^-1(x/a) + C</span>"
+    }
+  ]
+}

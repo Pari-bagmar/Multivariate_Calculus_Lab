@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="p-4 mb-4 card border-start border-4 border-info">
+    <h2 class="fw-bold text-white mb-1"><i class="bi bi-globe2 text-info"></i> 3D Analytical Surface Visualizer</h2>
+    <p class="text-light-muted mb-0">Left-click and drag to rotate multidimensional vectors. Scroll wheel manages scaling zooms.</p>
+</div>
+
+<div class="row g-4">
+    <div class="col-md-4">
+        <div class="card p-4 h-100">
+            <h5 class="fw-bold text-white mb-3"><i class="bi bi-sliders text-info"></i> Model Selection</h5>
+            <div class="d-grid gap-2">
+                <button onclick="plotSaddle()" class="btn btn-outline-primary text-start py-2"><i class="bi bi-bezier2"></i> Hyperbolic Paraboloid</button>
+                <button onclick="plotDome()" class="btn btn-outline-success text-start py-2"><i class="bi bi-circle-square"></i> Elliptic Paraboloid</button>
+            </div>
+            <hr class="my-4" style="border-color: #30363d;">
+            <div id="equation-card" class="p-3 bg-dark rounded border border-secondary font-monospace text-light-muted small">
+                Select an engineering structure model to compute properties.
+            </div>
+        </div>
+    </div>
+    <div class="col-md-8">
+        <div class="card p-2">
+            <div id="graph-viewport" style="width:100%; height:500px; border-radius: 8px; overflow: hidden;"></div>
+        </div>
+    </div>
+</div>
+
+<script>
+function generateGrid(type) {
+    let x = [], y = [], z = [];
+    for(let i = -20; i <= 20; i++) {
+        let x_val = i / 10;
+        x.push(x_val);
+        y.push(x_val);
+    }
+    for(let i = 0; i < x.length; i++) {
+        let row = [];
+        for(let j = 0; j < y.length; j++) {
+            if(type === 'saddle') {
+                row.push((x[i] * x[i]) - (y[j] * y[j]));
+            } else {
+                row.push(4 - (x[i] * x[i]) - (y[j] * y[j]));
+            }
+        }
+        z.push(row);
+    }
+    return {x: x, y: y, z: z};
+}
+
+function plotSaddle() {
+    let data = generateGrid('saddle');
+    let plotData = [{ z: data.z, x: data.x, y: data.y, type: 'surface', colorscale: 'Viridis' }];
+    let layout = {
+        title: { text: 'Saddle Point: f(x,y) = x² - y²', font: { color: '#ffffff' } },
+        paper_bgcolor: '#161b22', plot_bgcolor: '#161b22',
+        margin: { l: 0, r: 0, b: 0, t: 40 },
+        font: { color: '#c9d1d9' },
+        scene: { 
+            xaxis: { gridcolor: '#30363d', zerolinecolor: '#30363d' },
+            yaxis: { gridcolor: '#30363d', zerolinecolor: '#30363d' },
+            zaxis: { gridcolor: '#30363d', zerolinecolor: '#30363d' },
+            camera: { eye: {x: 1.5, y: 1.5, z: 1.2} } 
+        }
+    };
+    Plotly.newPlot('graph-viewport', plotData, layout);
+    document.getElementById('equation-card').innerHTML = "<strong>Formula:</strong> f(x,y) = x² - y²<br><br><strong>Analysis:</strong> Partial derivatives drop to zero at origin. Moving along the x-axis scales upward (minimum profile), while traversing the y-axis yields drop-offs (maximum profile).";
+}
+
+function plotDome() {
+    let data = generateGrid('dome');
+    let plotData = [{ z: data.z, x: data.x, y: data.y, type: 'surface', colorscale: 'Cividis' }];
+    let layout = {
+        title: { text: 'Local Maxima: f(x,y) = 4 - x² - y²', font: { color: '#ffffff' } },
+        paper_bgcolor: '#161b22', plot_bgcolor: '#161b22',
+        margin: { l: 0, r: 0, b: 0, t: 40 },
+        font: { color: '#c9d1d9' },
+        scene: { 
+            xaxis: { gridcolor: '#30363d', zerolinecolor: '#30363d' },
+            yaxis: { gridcolor: '#30363d', zerolinecolor: '#30363d' },
+            zaxis: { gridcolor: '#30363d', zerolinecolor: '#30363d' },
+            camera: { eye: {x: 1.5, y: 1.5, z: 1.2} } 
+        }
+    };
+    Plotly.newPlot('graph-viewport', plotData, layout);
+    document.getElementById('equation-card').innerHTML = "<strong>Formula:</strong> f(x,y) = 4 - x² - y²<br><br><strong>Analysis:</strong> High apex localized at (0,0,4). The determinant threshold holds true where rt - s² > 0 and r < 0, mathematically designating an absolute critical high coordinate threshold peak.";
+}
+
+window.onload = function() { plotSaddle(); };
+</script>
+{% endblock %}

@@ -1,0 +1,139 @@
+{% extends "base.html" %}
+{% block content %}
+
+<style>
+    /* Glassmorphic Quiz Containers */
+    .quiz-container {
+        background: rgba(33, 37, 41, 0.7) !important;
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border: 1px solid rgba(255, 255, 255, 0.08) !important;
+        border-radius: 14px;
+    }
+    
+    /* Modern 2x2 Interactive Option Cards */
+    .option-card {
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 10px;
+        padding: 16px 20px;
+        color: #f8f9fa;
+        cursor: pointer;
+        transition: all 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+        display: flex;
+        align-items: center;
+        width: 100%;
+        text-align: left;
+    }
+    .option-card:hover {
+        background: rgba(13, 202, 240, 0.08);
+        border-color: rgba(13, 202, 240, 0.4);
+        transform: translateY(-2px);
+        box-shadow: 0 6px 15px rgba(0, 0, 0, 0.25);
+    }
+    .option-card:active {
+        transform: translateY(0);
+    }
+    
+    /* Custom Radio Input Hiding & Custom Check System */
+    .option-check {
+        width: 20px;
+        height: 20px;
+        border: 2px solid rgba(255, 255, 255, 0.3);
+        border-radius: 50%;
+        margin-right: 14px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        transition: all 0.2s ease;
+    }
+    .option-card:hover .option-check {
+        border-color: #0dcaf0;
+    }
+    
+    /* Sticky Premium Status Timer HUD */
+    .timer-hud {
+        position: sticky;
+        top: 20px;
+        z-index: 1020;
+        background: rgba(25, 135, 84, 0.15) !important;
+        border: 1px solid rgba(25, 135, 84, 0.3) !important;
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        border-radius: 10px;
+    }
+</style>
+
+<form action="/submit-exam" method="POST" id="examForm">
+    <div class="timer-hud p-3 mb-4 d-flex justify-content-between align-items-center shadow-sm">
+        <div class="d-flex align-items-center gap-2">
+            <div class="spinner-grow spinner-grow-sm text-success" role="status"></div>
+            <div>
+                <h5 class="fw-bold text-white mb-0">Comprehensive Full Syllabus Test</h5>
+                <small class="text-light opacity-75">Do not refresh. Form auto-submits on timeout.</small>
+            </div>
+        </div>
+        <div class="text-end">
+            <span class="text-muted small text-uppercase font-monospace tracking-wider block">Time Remaining</span>
+            <h3 class="fw-bold text-success font-monospace mb-0" id="countdownTimer">14:59</h3>
+        </div>
+    </div>
+
+    <div class="d-flex flex-column gap-4">
+        {% for question in questions %}
+        <div class="quiz-container p-4 shadow-sm">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <span class="badge bg-info text-dark fw-bold px-2.5 py-1.5 fs-7">
+                    Question {{ loop.index }}
+                </span>
+                <span class="text-muted small font-monospace">{{ question.pool_name|default("Syllabus Pool") }}</span>
+            </div>
+            
+            <h5 class="text-white fw-semibold mb-4 lh-base" style="letter-spacing: 0.2px;">
+                {{ question.question_text }}
+            </h5>
+            
+            <div class="row g-3">
+                {% for option in question.options %}
+                <div class="col-md-6">
+                    <label class="option-card">
+                        <input type="radio" name="q_{{ question.id }}" value="{{ option }}" class="d-none">
+                        <span class="option-check"></span>
+                        <span class="fs-6 font-monospace">{{ option }}</span>
+                    </label>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <div class="text-center my-5">
+        <button type="submit" class="btn btn-lg btn-success px-5 py-2.5 fw-bold shadow">
+            <i class="bi bi-shield-check me-2"></i>Finalize & Submit Test Pool
+        </button>
+    </div>
+</form>
+
+<script>
+    // Quick script patch to turn custom option card selections into active checked actions
+    document.querySelectorAll('.option-card').forEach(card => {
+        card.addEventListener('click', function() {
+            const container = this.closest('.row');
+            container.querySelectorAll('.option-card').forEach(c => {
+                c.style.background = 'rgba(255, 255, 255, 0.03)';
+                c.style.borderColor = 'rgba(255, 255, 255, 0.08)';
+                c.querySelector('.option-check').style.background = 'transparent';
+                c.querySelector('.option-check').style.borderColor = 'rgba(255, 255, 255, 0.3)';
+            });
+            
+            this.style.background = 'rgba(13, 202, 240, 0.12)';
+            this.style.borderColor = '#0dcaf0';
+            this.querySelector('.option-check').style.background = '#0dcaf0';
+            this.querySelector('.option-check').style.borderColor = '#0dcaf0';
+        });
+    });
+</script>
+
+{% endblock %}
